@@ -1,0 +1,349 @@
+{
+  "name": "Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cac76fd2-c2c0-4c65-9e09-f4bda1a8d471",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f89f246d-96f2-483d-99cb-063049d2ecaa",
+              "name": "errorName",
+              "value": "={{ $json.trigger?.error?.name ?? $json.execution?.error?.name ?? 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "7eb30f1a-21e4-4613-8b31-8ac7ce5edf8d",
+              "name": "errorMessage",
+              "value": "={{ $json.trigger?.error?.message ?? $json.execution?.error?.message ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "0bf6b29d-a85a-47fe-b878-53a50a340e96",
+              "name": "errorNodeName",
+              "value": "={{ $json.trigger?.error?.node?.name ?? $json.execution?.lastNodeExecuted ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f386ee76-30f6-4bc4-8de5-b94535696995",
+              "name": "errorNodeType",
+              "value": "={{ $json.trigger?.error?.node?.type ?? $json.execution?.error?.node?.type ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "d02c35ab-f2c0-4d9f-9c1b-696cc748dfb2",
+              "name": "errorCategory",
+              "value": "={{ $json.trigger?.error ? 'trigger_activation' : ($json.execution?.error ? 'execution_runtime' : 'unknown') }}",
+              "type": "string"
+            },
+            {
+              "id": "8e77e018-c982-44b3-bf19-59790aaf903c",
+              "name": "workflowId",
+              "value": "={{ $json.workflow.id }}",
+              "type": "string"
+            },
+            {
+              "id": "0cbe0c3b-0f5c-49e2-96d5-01cf3cc664f4",
+              "name": "workflowName",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "id": "da0b9068-97cd-4a0a-b916-8809384980ee",
+      "name": "normalizing fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const COOLDOWN_MS = 5 * 60 * 1000;\nconst BURST_WINDOW_MS = 60 * 1000;\nconst BURST_THRESHOLD = 3;\n\nconst state = $getWorkflowStaticData('global');\nstate.errors = state.errors || {};\nconst now = Date.now();\n\nconst item = $input.first().json;\nconst signature = `${item.workflowId}|${item.errorName}`;\nconst out = [];\n\n// 1. Recaps fuer ausgelaufene Eintraege ermitteln (ausser aktueller Signatur)\nfor (const [sig, entry] of Object.entries(state.errors)) {\n  if (sig === signature) continue;\n  if (now - entry.lastAt > COOLDOWN_MS && entry.count > 1) {\n    out.push({\n      json: {\n        decision: 'recap',\n        signature: sig,\n        count: entry.count,\n        firstAt: entry.firstAt,\n        lastAt: entry.lastAt,\n        windowMs: entry.lastAt - entry.firstAt,\n      }\n    });\n    delete state.errors[sig];\n  }\n}\n\n// 2. Aktuellen Fehler verarbeiten\nconst entry = state.errors[signature] || {\n  firstAt: now,\n  count: 0,\n  alertedAt: null,\n  burstAlertedAt: null\n};\nentry.lastAt = now;\nentry.count += 1;\n\nlet decision;\nif (entry.count === 1 || (entry.alertedAt && now - entry.alertedAt > COOLDOWN_MS)) {\n  decision = 'alert';\n  entry.alertedAt = now;\n  entry.firstAt = now;\n  entry.count = 1;\n  entry.burstAlertedAt = null;\n} else if (entry.count >= BURST_THRESHOLD &&\n           now - entry.firstAt <= BURST_WINDOW_MS &&\n           !entry.burstAlertedAt) {\n  decision = 'burst';\n  entry.burstAlertedAt = now;\n} else {\n  decision = 'swallow';\n}\n\nstate.errors[signature] = entry;\n\nout.push({\n  json: {\n    ...item,\n    decision,\n    signature,\n    loopState: { count: entry.count, firstAt: entry.firstAt, lastAt: entry.lastAt }\n  }\n});\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "f1a2b3c4-d5e6-7891-ab12-cd3456789001",
+      "name": "Loop Protection"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "aa111111-1111-1111-1111-111111111101",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "alert",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "alert"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "aa111111-1111-1111-1111-111111111102",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "burst",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "burst"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "aa111111-1111-1111-1111-111111111103",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "recap",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "recap"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "aa111111-1111-1111-1111-111111111104",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "swallow",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "swallow"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        0
+      ],
+      "id": "f1a2b3c4-d5e6-7892-ab12-cd3456789002",
+      "name": "Route by Decision"
+    },
+    {
+      "parameters": {
+        "userKey": "ENTER_PUSHOVER_USER_KEY_HERE",
+        "message": "=Fehler \"{{ $('normalizing fields').item.json.errorMessage }}\" gefangen:\nin {{ $('normalizing fields').item.json.workflowName }}, Ausfuehrung {{ $execution.id }}",
+        "priority": 0,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.pushover",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        -208
+      ],
+      "id": "902b8528-a57b-47c1-8c9e-74b5a77e3e83",
+      "name": "Push a message"
+    },
+    {
+      "parameters": {
+        "userKey": "ENTER_PUSHOVER_USER_KEY_HERE",
+        "message": "=🚨 LOOP DETECTED\nSignatur: {{ $json.signature }}\n{{ $json.loopState.count }} Fehler in {{ Math.round(($json.loopState.lastAt - $json.loopState.firstAt) / 1000) }}s",
+        "priority": 1,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.pushover",
+      "typeVersion": 1,
+      "position": [
+        960,
+        0
+      ],
+      "id": "f1a2b3c4-d5e6-7893-ab12-cd3456789003",
+      "name": "Pushover Loop Alert"
+    },
+    {
+      "parameters": {
+        "userKey": "ENTER_PUSHOVER_USER_KEY_HERE",
+        "message": "=📊 Recap: {{ $json.count }} Fehler\nSignatur: {{ $json.signature }}\nFenster: {{ Math.round($json.windowMs / 1000) }}s",
+        "priority": 0,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.pushover",
+      "typeVersion": 1,
+      "position": [
+        960,
+        208
+      ],
+      "id": "f1a2b3c4-d5e6-7894-ab12-cd3456789004",
+      "name": "Pushover Recap"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -400
+      ],
+      "id": "f1a2b3c4-d5e6-7895-ab12-cd3456789005",
+      "name": "do nothing (swallowed)"
+    },
+    {
+      "parameters": {
+        "content": "## Error Handler mit Loop Protection\n\nAls **Error Workflow** in den Einstellungen der zu ueberwachenden Workflows eintragen.\n\n**Nach dem Import:**\n1. Pushover-Zugangsdaten in den drei Pushover-Nodes zuweisen\n2. `ENTER_PUSHOVER_USER_KEY_HERE` durch den eigenen User Key ersetzen\n3. Workflow aktivieren (Loop Protection speichert ihren Zustand nur im aktiven Betrieb)\n\n**Entscheidung je Signatur (Workflow-ID + Fehlername):**\n- `alert`: erster Fehler, danach hoechstens alle 5 Minuten\n- `burst`: 3 oder mehr Fehler innerhalb von 60 Sekunden, einmalig\n- `recap`: Zusammenfassung abgelaufener Serien\n- `swallow`: wird verschluckt",
+        "height": 380,
+        "width": 460
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -460
+      ],
+      "id": "5c0a8e52-7b1d-4f3a-9a64-2d8e6b1f0a01",
+      "name": "Sticky Note"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "normalizing fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "normalizing fields": {
+      "main": [
+        [
+          {
+            "node": "Loop Protection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Protection": {
+      "main": [
+        [
+          {
+            "node": "Route by Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Decision": {
+      "main": [
+        [
+          {
+            "node": "Push a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pushover Loop Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pushover Recap",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "do nothing (swallowed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
