@@ -67,6 +67,9 @@ Auch auf: [userstyles.world](https://userstyles.world/style/30438/n8n-sticky-not
 Tech: CSS (UserCSS) · Lizenz: MIT · [`n8n/node-toolbar-zoom/`](n8n/node-toolbar-zoom/)
 Auch auf: [userstyles.world](https://userstyles.world/style/30439/n8n-node-toolbar-zoom)
 
+**n8n Error Handler** — Error Workflow für n8n mit Loop Protection: meldet Fehler per Pushover und fasst Fehlerserien zusammen, statt tausende Nachrichten zu verschicken.  
+Tech: n8n Workflow (JSON) · Lizenz: MIT · [`n8n/error-handler/`](n8n/error-handler/)
+
 **Toolbar Toggle** — Notepad++ Toolbar per Shortcut ein-/ausblenden — Workaround für Desktop-Wechsel-Bug.  
 Tech: PythonScript (Notepad++ Plugin) · Lizenz: MIT · [`npp/toolbar-toggle/`](npp/toolbar-toggle/)
 
@@ -177,6 +180,7 @@ This topic belongs in this repo because it strikes at the core of digital sovere
 - **OSM → OsmAnd Pin** → [`osm/osm2pin/`](osm/osm2pin/)
 - **n8n Sticky Notes Font Fix** → [`n8n/sticky-notes-fontfix/`](n8n/sticky-notes-fontfix/)
 - **n8n Node Toolbar Zoom** → [`n8n/node-toolbar-zoom/`](n8n/node-toolbar-zoom/)
+- **n8n Error Handler** → [`n8n/error-handler/`](n8n/error-handler/)
 - **Toolbar Toggle** → [`npp/toolbar-toggle/`](npp/toolbar-toggle/)
 - **Toggle Drive** → [`gnome/toggle-drive/`](gnome/toggle-drive/)
 - **Ctrl+Alt+Del Systemmenü** → [`gnome/ctrl-alt-del-menu/`](gnome/ctrl-alt-del-menu/)
