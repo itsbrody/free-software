@@ -43,7 +43,7 @@ Eigenständige Projekte mit eigenem Repository und kleinere Tools, die hier im R
 Tech: PHP, JavaScript, HTML · Lizenz: MIT · [GitHub](https://github.com/itsbrody/FreeMyMap)
 Fork von [Maps2BayernAtlas](https://github.com/LukaWe/Maps2BayernAtlas) von LukaWe (MIT)
 Live: [https://fmm.tools.klare-beratung.de](https://fmm.tools.klare-beratung.de)
-Auch auf: [klare-beratung.de](https://klare-beratung.de/freie-software#freemymap)
+Auch auf: [klare-beratung.de](https://klare-beratung.de/freie-software?utm_source=github&utm_medium=readme&utm_campaign=free-software&utm_content=freemymap#freemymap)
 
 **Clear Wicket** — Leichtgewichtiges, passwortloses TOTP-Forward-Auth-Gateway für Traefik.  
 Tech: Go · Lizenz: Apache-2.0 · [GitHub](https://github.com/itsbrody/clear-wicket)
@@ -112,7 +112,7 @@ Format: PDF · Plattform: Linux · [PDF](unix/touchpad-freeze/Anleitung.pdf)
 
 ## Warum Freiheit?
 
-Mein Firmenname [Clear Consulting LLC](https://klare-beratung.de) steht für Klarheit — die Voraussetzung dafür, gute Entscheidungen zu treffen. Dieses Repository steht für den zweiten Wert, der mir ebenso wichtig ist: **Freiheit**.
+Mein Firmenname [Clear Consulting LLC](https://klare-beratung.de?utm_source=github&utm_medium=readme&utm_campaign=free-software) steht für Klarheit — die Voraussetzung dafür, gute Entscheidungen zu treffen. Dieses Repository steht für den zweiten Wert, der mir ebenso wichtig ist: **Freiheit**.
 
 Freiheit bedeutet für mich:
 
@@ -138,7 +138,7 @@ Du möchtest ein Projekt in eine eigene Richtung weiterentwickeln? Dann fork es 
 
 ## Kontakt
 
-* **Web:** [klare-beratung.de](https://klare-beratung.de)
+* **Web:** [klare-beratung.de](https://klare-beratung.de?utm_source=github&utm_medium=readme&utm_campaign=free-software&utm_content=footer)
 * **Repository:** [github.com/itsbrody/free-software](https://github.com/itsbrody/free-software)
 
 ---
@@ -149,7 +149,7 @@ Du möchtest ein Projekt in eine eigene Richtung weiterentwickeln? Dann fork es 
 
 *Clarity* creates understanding. *Freedom* creates agency. Together, they create sovereignty.
 
-I'm the founder of [Clear Consulting LLC](https://klare-beratung.de), where clarity and freedom go hand in hand — in technology, in data, and in how we shape our lives. This repository brings the freedom side to life: open-source tools, adaptations of existing projects, and resources for digital sovereignty — all released under recognized free licenses, built on open formats, and meant to be useful in practice.
+I'm the founder of [Clear Consulting LLC](https://klare-beratung.de?utm_source=github&utm_medium=readme&utm_campaign=free-software), where clarity and freedom go hand in hand — in technology, in data, and in how we shape our lives. This repository brings the freedom side to life: open-source tools, adaptations of existing projects, and resources for digital sovereignty — all released under recognized free licenses, built on open formats, and meant to be useful in practice.
 
 Contributions are welcome — open an issue or simply fork and build on what's here. That's what free software is for.
 
