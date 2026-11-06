@@ -70,6 +70,9 @@ Auch auf: [userstyles.world](https://userstyles.world/style/30439/n8n-node-toolb
 **n8n Error Handler** — Error Workflow für n8n mit Loop Protection: meldet Fehler per Pushover und fasst Fehlerserien zusammen, statt tausende Nachrichten zu verschicken.  
 Tech: n8n Workflow (JSON) · Lizenz: MIT · [`n8n/error-handler/`](n8n/error-handler/)
 
+**n8n DMARC Reports nach PostgreSQL** — n8n Workflow: liest DMARC-Reports aus einem Postfach, speichert jeden Eintrag in PostgreSQL und meldet DKIM- oder SPF-Fehler per Telegram. Adaption des n8n-Templates 2369 von Łukasz (lukaszpp).  
+Tech: n8n Workflow (JSON) · Lizenz: MIT · [`n8n/dmarc-postgres-telegram/`](n8n/dmarc-postgres-telegram/)
+
 **Toolbar Toggle** — Notepad++ Toolbar per Shortcut ein-/ausblenden — Workaround für Desktop-Wechsel-Bug.  
 Tech: PythonScript (Notepad++ Plugin) · Lizenz: MIT · [`npp/toolbar-toggle/`](npp/toolbar-toggle/)
 
@@ -181,6 +184,7 @@ This topic belongs in this repo because it strikes at the core of digital sovere
 - **n8n Sticky Notes Font Fix** → [`n8n/sticky-notes-fontfix/`](n8n/sticky-notes-fontfix/)
 - **n8n Node Toolbar Zoom** → [`n8n/node-toolbar-zoom/`](n8n/node-toolbar-zoom/)
 - **n8n Error Handler** → [`n8n/error-handler/`](n8n/error-handler/)
+- **n8n DMARC Reports nach PostgreSQL** → [`n8n/dmarc-postgres-telegram/`](n8n/dmarc-postgres-telegram/)
 - **Toolbar Toggle** → [`npp/toolbar-toggle/`](npp/toolbar-toggle/)
 - **Toggle Drive** → [`gnome/toggle-drive/`](gnome/toggle-drive/)
 - **Ctrl+Alt+Del Systemmenü** → [`gnome/ctrl-alt-del-menu/`](gnome/ctrl-alt-del-menu/)
