@@ -84,6 +84,7 @@ Tech: Bash, zenity · Lizenz: MIT · [`gnome/ctrl-alt-del-menu/`](gnome/ctrl-alt
 
 **LinkedIn Alle Mitteilungen als gelesen** — Userscript für Tampermonkey: Button "✓ Alle gelesen" auf der LinkedIn-Mitteilungsseite, markiert alle ungelesenen Mitteilungen auf einmal als gelesen.  
 Tech: JavaScript (Userscript) · Lizenz: MIT · [`linkedin/mark-all-read/`](linkedin/mark-all-read/)
+Auch auf: [klare-beratung.de](https://klare-beratung.de/freie-software?utm_source=github&utm_medium=readme&utm_campaign=free-software&utm_content=linkedin-alle-mitteilungen-als-gelesen#fuer-linkedin), [LinkedIn Artikel](https://www.linkedin.com/posts/wolfgang-brodowski_linkedin-freiesoftware-opensource-share-7533453323933204480-oSXI/)
 
 **Calc Monatsbereiche** — Automatische Monatsbereiche (1.5.26 – 31.5.26) mit DATUM/ZEILE-Formel — ohne Hilfsspalten.  
 Tech: LibreOffice Calc Formel · Lizenz: MIT · [`libreoffice/calc-monatsbereiche/`](libreoffice/calc-monatsbereiche/)
